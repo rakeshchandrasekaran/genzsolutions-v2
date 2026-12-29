@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIG = {
     "company": "GenZ Solutions",
     "site": "https://genzsolutions.com",
+    "use_custom_domain": False,  # True writes a CNAME file so GitHub Pages serves this repo at the "site" domain
     "sales": "sales@genzsolutions.com",
     "info": "info@genzsolutions.com",
     "phone_display": "+91 XXXXX XXXXX",        # shown on the site
@@ -522,7 +523,11 @@ def build():
     pages = ["", "products.html"] + [f"products/{c['key']}.html" for c in CATS] + ["services.html","about.html","contact.html","privacy.html","terms.html","disclaimer.html"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{C['site']}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {C['site']}/sitemap.xml\n")
-    open(os.path.join(ROOT, "CNAME"), "w").write(C["site"].replace("https://", "") + "\n")
+    cname = os.path.join(ROOT, "CNAME")
+    if C["use_custom_domain"]:
+        open(cname, "w").write(C["site"].replace("https://", "") + "\n")
+    elif os.path.exists(cname):
+        os.remove(cname)
     open(os.path.join(ROOT, ".nojekyll"), "w").write("")
 
 def legal(fname, title, desc, body):
