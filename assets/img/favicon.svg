@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GenZ Solutions">
+  <rect width="64" height="64" rx="12" fill="#0a2540"/>
+  <path d="M17 16h30L19 40h28" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 50c5-4 10-4 15 0s10 4 15 0 8-3 10-1.5" fill="none" stroke="#e8892b" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
