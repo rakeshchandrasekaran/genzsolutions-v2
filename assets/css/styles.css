@@ -223,14 +223,14 @@ nav{display:flex;align-items:center;gap:1.8rem}
 .svc .ico{width:46px;height:46px;padding:10px;border-radius:8px;background:var(--navy);color:#fff;margin-bottom:1.2rem}
 .svc p{color:var(--muted);margin:0}
 /* contact */
-.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;align-items:start}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
-.contact-cards{display:grid;gap:1rem}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media (max-width:1000px){.contact-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.contact-cards{grid-template-columns:1fr}}
 .ccard{display:flex;gap:1rem;align-items:flex-start;padding:1.3rem;text-decoration:none;color:inherit}
 .ccard>.ico,.ccard>svg{width:42px;height:42px;padding:9px;border-radius:8px;background:var(--steel);color:var(--blue);flex:none}
 .ccard h3{margin:0 0 .2rem;font-size:1rem}
 .ccard p{margin:0}
-.ccard a{font-weight:600;word-break:break-all}
+.ccard a{font-weight:600;overflow-wrap:anywhere}
 .wa-card>svg{color:#1da851;background:#e8f8ee}
 .wa-card span{color:var(--muted)}
 .form h2{font-size:1.5rem;margin-bottom:.4rem}

@@ -440,10 +440,9 @@ def build():
 {cta()}''')
 
     # Contact
-    opts = "".join(f'<option>{c["title"]}</option>' for c in CATS)
     page("contact.html", "Contact Us", f"Contact {CO}. Sales: {C['sales']}. General enquiries: {C['info']}.",
          page_hero("Contact", "Talk to our team", "Part numbers, nameplate photos or a short system description help us reply faster.", img="pabx", crumbs=[("index.html","Home"),(None,"Contact")]) +
-         f'''<section class="section"><div class="wrap contact-grid">
+         f'''<section class="section"><div class="wrap">
  <div class="contact-cards">
   <div class="card ccard">{icon('mail')}<div><h3>Sales &amp; quotations</h3><a href="mailto:{C['sales']}">{C['sales']}</a></div></div>
   <div class="card ccard">{icon('mail')}<div><h3>General enquiries</h3><a href="mailto:{C['info']}">{C['info']}</a></div></div>
@@ -451,20 +450,6 @@ def build():
   <a class="card ccard wa-card" href="{wa_link()}" target="_blank" rel="noopener">{WA_SVG}<div><h3>WhatsApp</h3><span>Chat with our sales team</span></div></a>
   <div class="card ccard">{icon('pin')}<div><h3>Office</h3><p>{'<br>'.join(C['address'])}</p></div></div>
  </div>
- <form class="card form js-enquiry" data-to="type" novalidate>
-  <h2>Send an enquiry</h2>
-  <p class="muted small">Your enquiry is sent by email to our team. Nothing is stored on this website.</p>
-  <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Company / vessel<input name="company" autocomplete="organization"></label></div>
-  <div class="row"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label></div>
-  <div class="row"><label>Enquiry type<select name="type"><option value="sales">Sales / quotation</option><option value="info">General enquiry</option></select></label>
-  <label>Product category<select name="category"><option value="">Select (optional)</option>{opts}<option>Other</option></select></label></div>
-  <div class="row three"><label>Make / brand<input name="make"></label><label>Part number / model<input name="part"></label><label>Quantity<input name="qty" type="number" min="1"></label></div>
-  <label>Message<textarea name="message" rows="5" required placeholder="Requirement details, delivery port or site, urgency..."></textarea></label>
-  {consent("")}
-  <p class="form-error" role="alert" hidden></p>
-  <button class="btn btn-primary" type="submit">Send enquiry</button>
-  {FALLBACK}
- </form>
  </div></section>''')
 
     build_legal()
