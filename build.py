@@ -178,7 +178,7 @@ def header(active, pre):
             items.append(f'<li><a href="{pre}{h}"{cur}>{t}</a></li>')
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap topbar-inner">
-  <span class="tb-tag">Marine &middot; Offshore &middot; Industrial Automation</span>
+  <span class="tb-tag">Industrial Automation</span>
   <span class="tb-links">
     <a href="tel:{C['phone_tel']}">{icon('phone')}{C['phone_display']}</a>
     <a href="mailto:{C['sales']}">{icon('mail')}{C['sales']}</a>
@@ -187,7 +187,7 @@ def header(active, pre):
 </div></div>
 <header class="site-header">
   <div class="wrap nav-wrap">
-    <a class="brand" href="{pre}index.html" aria-label="{CO} home"><img src="{pre}assets/img/logo.svg" alt="" width="44" height="44"><span class="brand-text"><b>GenZ</b> Solutions<small>Marine &amp; Industrial Automation</small></span></a>
+    <a class="brand" href="{pre}index.html" aria-label="{CO} home"><img src="{pre}assets/img/logo.svg" alt="" width="44" height="44"><span class="brand-text"><b>GenZ</b> Solutions<small>Industrial Automation</small></span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Main"><ul class="menu">{"".join(items)}</ul><a class="btn btn-primary btn-sm" href="{pre}contact.html">Request a Quote</a></nav>
   </div>
@@ -198,7 +198,7 @@ def footer(pre):
     return f'''<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="f-about">
-      <a class="brand brand-light" href="{pre}index.html"><img src="{pre}assets/img/logo.svg" alt="" width="40" height="40"><span class="brand-text"><b>GenZ</b> Solutions<small>Marine &amp; Industrial Automation</small></span></a>
+      <a class="brand brand-light" href="{pre}index.html"><img src="{pre}assets/img/logo.svg" alt="" width="40" height="40"><span class="brand-text"><b>GenZ</b> Solutions<small>Industrial Automation</small></span></a>
       <p>Supply, support and upgrades for electrical, fire &amp; gas, PAGA, PABX, PLC, HMI and SCADA systems for marine, offshore and industrial customers.</p>
       <a class="btn btn-primary btn-sm" href="{pre}contact.html">Request a Quote</a>
     </div>
@@ -224,7 +224,7 @@ def footer(pre):
 
 def page(fname, title, desc, body, active=None, og_img="assets/img/photos/hero.jpg", extra_head="", noindex=False):
     pre = "../" * fname.count("/")
-    full = f"{title} | {CO}" if title != CO else f"{CO} | Marine & Industrial Automation, Electrical, Fire & Gas, PLC, HMI, SCADA"
+    full = f"{title} | {CO}" if title != CO else f"{CO} | Industrial Automation, Electrical, Fire & Gas, PLC, HMI, SCADA"
     canon = C["site"] + "/" + ("" if fname == "index.html" else fname)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     out = f'''<!doctype html>
@@ -294,12 +294,12 @@ def build():
     brand_rows = "".join(f'<div class="brand-col"><h3>{icon(c["key"])}{c["short"]}</h3><ul class="chips">{"".join(f"<li>{b}</li>" for b in c["brands"])}</ul></div>' for c in CATS if c["brands"])
     stats = []
     if years: stats.append((f"{years}+", "Years of experience"))
-    stats += [("8", "System categories"), ("New &amp; legacy", "Current, surplus &amp; obsolete parts"), ("Worldwide", "Delivery to ports &amp; sites")]
+    stats += [("8", "System categories"), ("New &amp; legacy", "Current, surplus &amp; obsolete parts"), ("India &amp; abroad", "Delivery")]
     trust_stats = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in stats)
     commitments = [("shield","Condition stated clearly","Every quotation states whether an item is new, new surplus or refurbished."),
                    ("check","Inspected before dispatch","Parts are checked against your part number and visually inspected before shipping."),
                    ("clock","Fast written quotations","Clear prices, lead times and delivery terms, so you can decide quickly."),
-                   ("globe","Port & site delivery","Export packing and delivery to ships, yards and sites in India and abroad.")]
+                   ("globe","Delivery in India &amp; abroad","We deliver to customers across India and abroad.")]
     commit_html = "".join(f'<li>{icon(i)}<div><h3>{a}</h3><p>{b}</p></div></li>' for i, a, b in commitments)
     certs = "".join(f'<li>{icon("award")}{x}</li>' for x in C["certifications"])
     certs_html = f'<div class="certs"><h3>Certifications</h3><ul>{certs}</ul></div>' if certs else ""
@@ -313,19 +313,11 @@ def build():
     home = f'''<section class="hero" style="background-image:url('assets/img/photos/hero.jpg')">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="kicker">Marine &middot; Offshore &middot; Industrial</p>
+      <p class="kicker">Industrial Automation</p>
       <h1>Automation, safety and communication systems for vessels and industry</h1>
       <p class="lead">{CO} supplies, supports and upgrades electrical, fire &amp; gas, PAGA, PABX, PLC, HMI and SCADA systems, from a single spare part to a complete retrofit.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="products.html">Explore products</a><a class="btn btn-light-outline" href="contact.html">Talk to sales</a></div>
     </div>
-    <form class="quick-rfq" action="contact.html" method="get" aria-label="Quick part enquiry">
-      <h2>Quick part enquiry</h2>
-      <p>Have a part number? Start your quote here.</p>
-      <label>Make / brand<input name="make" placeholder="e.g. Siemens"></label>
-      <label>Part number or model<input name="part" placeholder="e.g. 6ES7 315-2AH14-0AB0" required></label>
-      <label>Quantity<input name="qty" type="number" min="1" value="1"></label>
-      <button class="btn btn-primary btn-block" type="submit">Continue to enquiry &rarr;</button>
-    </form>
   </div>
 </section>
 <section class="trustbar"><div class="wrap"><ul>{trust_stats}</ul></div></section>
@@ -338,24 +330,6 @@ def build():
 </section>
 
 <section class="section section-alt">
-  <div class="wrap split">
-    <div class="split-img"><img src="assets/img/photos/about.jpg" alt="Engineers inspecting an electrical panel in a ship's engine room" loading="lazy" width="1400" height="788"></div>
-    <div>
-      <p class="kicker">Why {CO}</p>
-      <h2>One technical partner for supply, support and upgrades</h2>
-      <p>Downtime is expensive, especially at sea. We combine sourcing reach with system knowledge, so we can find the exact part, suggest a compatible alternative, or plan an upgrade when equipment reaches end of life.</p>
-      <ul class="ticks">
-        <li>{icon('check')}Hard-to-find and discontinued components across major platforms</li>
-        <li>{icon('check')}Engineers who understand systems, not just part numbers</li>
-        <li>{icon('check')}Retrofit and migration planning for PLC, HMI, SCADA and PABX</li>
-        <li>{icon('check')}Single point of contact for multi-brand requirements</li>
-      </ul>
-      <a class="btn btn-primary" href="about.html">About us</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
   <div class="wrap">
     <div class="section-head center"><p class="kicker">Brands &amp; platforms</p><h2>Platforms we supply and support</h2></div>
     <div class="brand-cols">{brand_rows}</div>
@@ -368,13 +342,6 @@ def build():
     <div class="section-head center"><p class="kicker">Our commitment</p><h2>What you can expect from us</h2></div>
     <ul class="commit">{commit_html}</ul>
     <div class="trust-extra">{certs_html}{profile_html}</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head center"><p class="kicker">Industries</p><h2>Who we work with</h2></div>
-    <ul class="industries">{industries}</ul>
   </div>
 </section>
 
@@ -423,7 +390,7 @@ def build():
       <li>{icon('check')}Sourcing of current, surplus and discontinued parts</li>
       <li>{icon('check')}Compatibility checks and alternative suggestions</li>
       <li>{icon('check')}Troubleshooting, retrofit and commissioning support</li>
-      <li>{icon('check')}Export packing and delivery to ports and sites</li>
+      <li>{icon('check')}Delivery in India and abroad</li>
     </ul>
   </div>
   <aside class="cat-side">
@@ -460,7 +427,7 @@ def build():
             ("wrench","Troubleshooting &amp; repair support","Remote and on-site fault-finding for control, alarm and communication systems."),
             ("plc","Retrofit &amp; upgrades","Replacement of obsolete PLC, HMI, SCADA and PABX systems, including program and screen migration."),
             ("check","Installation &amp; commissioning","Installation support, configuration, testing and handover with documentation."),
-            ("globe","Procurement &amp; logistics","Consolidated purchasing from multiple manufacturers, export packing and delivery to ports, yards and sites."),
+            ("globe","Procurement &amp; logistics","Consolidated purchasing from multiple manufacturers, with delivery in India and abroad."),
             ("doc","Technical consultation","Help choosing compatible alternatives, planning upgrades and reducing obsolescence risk.")]
     sv = "".join(f'<div class="card svc">{icon(i)}<h3>{a}</h3><p>{b}</p></div>' for i, a, b in SERV)
     page("services.html", "Services", "Spares sourcing, troubleshooting, retrofit, commissioning and procurement services for marine and industrial automation.",
@@ -481,7 +448,7 @@ def build():
   <li>{icon('shield')}<div><h3>Quality</h3><p>We state the condition of every item and inspect before dispatch.</p></div></li>
   <li>{icon('check')}<div><h3>Integrity</h3><p>Transparent pricing, honest lead times and compliance with trade and export laws.</p></div></li>
  </ul></div></section>
- <section class="section"><div class="wrap"><div class="section-head center"><p class="kicker">Industries</p><h2>Who we work with</h2></div><ul class="industries">{industries}</ul></div></section>{cta()}''')
+{cta()}''')
 
     # Contact
     opts = "".join(f'<option>{c["title"]}</option>' for c in CATS)
