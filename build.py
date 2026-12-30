@@ -161,7 +161,7 @@ for c in CATS:
 INDUSTRIES = [("ship","Merchant shipping"),("rig","Offshore & oil and gas"),("anchor","Shipyards & ship repair"),("port","Ports & terminals"),("power","Power & utilities"),("factory","Process & manufacturing")]
 
 # ---------------------------------------------------------------- LAYOUT
-NAV = [("index.html","Home"),("products.html","Products"),("services.html","Services"),("about.html","About"),("contact.html","Contact")]
+NAV = [("index.html","Home"),("products.html","Products"),("about.html","About"),("contact.html","Contact")]
 
 def wa_link(topic=""):
     from urllib.parse import quote
@@ -204,7 +204,7 @@ def footer(pre):
     </div>
     <div><h3>Products</h3><ul>{prods}</ul></div>
     <div><h3>Company</h3><ul>
-      <li><a href="{pre}about.html">About us</a></li><li><a href="{pre}services.html">Services</a></li><li><a href="{pre}contact.html">Contact</a></li>
+      <li><a href="{pre}about.html">About us</a></li><li><a href="{pre}contact.html">Contact</a></li>
       <li><a href="{pre}privacy.html">Privacy Policy</a></li><li><a href="{pre}terms.html">Terms of Use</a></li><li><a href="{pre}disclaimer.html">Disclaimer &amp; Trademarks</a></li><li><a href="{pre}privacy.html#grievance">Grievance Officer</a></li>
     </ul></div>
     <div><h3>Contact</h3><ul class="f-contact">
@@ -422,17 +422,6 @@ def build():
         page(f"products/{c['key']}.html", c["title"], f"{c['title']} for marine, offshore and industrial use: {c['tag']}", body,
              og_img=f"assets/img/photos/{c['key']}.jpg")
 
-    # Services
-    SERV = [("box","Spares supply &amp; sourcing","New, new-surplus and refurbished spares for current and discontinued equipment, with the condition stated on every quotation."),
-            ("wrench","Troubleshooting &amp; repair support","Remote and on-site fault-finding for control, alarm and communication systems."),
-            ("plc","Retrofit &amp; upgrades","Replacement of obsolete PLC, HMI, SCADA and PABX systems, including program and screen migration."),
-            ("check","Installation &amp; commissioning","Installation support, configuration, testing and handover with documentation."),
-            ("globe","Procurement &amp; logistics","Consolidated purchasing from multiple manufacturers, with delivery in India and abroad."),
-            ("doc","Technical consultation","Help choosing compatible alternatives, planning upgrades and reducing obsolescence risk.")]
-    sv = "".join(f'<div class="card svc">{icon(i)}<h3>{a}</h3><p>{b}</p></div>' for i, a, b in SERV)
-    page("services.html", "Services", "Spares sourcing, troubleshooting, retrofit, commissioning and procurement services for marine and industrial automation.",
-         page_hero("Services", "How we help", "Beyond supplying parts, we help you keep systems working and plan for what comes next.", img="plc", crumbs=[("index.html","Home"),(None,"Services")]) +
-         f'<section class="section"><div class="wrap"><div class="svc-grid">{sv}</div></div></section><section class="section section-alt"><div class="wrap"><div class="section-head center"><p class="kicker">Process</p><h2>From enquiry to delivery</h2></div><ol class="steps">{steps}</ol></div></section>{cta()}')
 
     # About
     page("about.html", "About Us", f"About {CO}, a supplier of marine, offshore and industrial automation and safety systems.",
@@ -487,7 +476,7 @@ def build():
     s = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)([^"]+)"', r'\1="/\2"', s)
     open(os.path.join(ROOT, "404.html"), "w").write(s)
 
-    pages = ["", "products.html"] + [f"products/{c['key']}.html" for c in CATS] + ["services.html","about.html","contact.html","privacy.html","terms.html","disclaimer.html"]
+    pages = ["", "products.html"] + [f"products/{c['key']}.html" for c in CATS] + ["about.html","contact.html","privacy.html","terms.html","disclaimer.html"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{C['site']}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {C['site']}/sitemap.xml\n")
     cname = os.path.join(ROOT, "CNAME")
